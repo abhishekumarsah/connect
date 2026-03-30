@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student & Company Connect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-strip">
+      <div class="brand">
+        <span class="brand-mark">SCC</span>
+        <div>
+          <p>Student &amp; Company Connect</p>
+          <span>Professional bridge between schools, students, and local industry</span>
+        </div>
+      </div>
+      <a class="ghost-link" href="#login-panel">Student verification</a>
+    </header>
+
+    <main class="main-stack">
+      <section class="dashboard-grid">
+        <section class="panel login-panel" id="login-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Student verification</p>
+            <h1>Verified student access for local company learning programs</h1>
+          </div>
+
+          <form id="student-form" class="student-form" novalidate>
+            <label>
+              Student Name
+              <input id="student-name" name="studentName" type="text" placeholder="Enter student name" required>
+            </label>
+            <label>
+              Age
+              <input id="student-age" name="studentAge" type="number" min="10" max="30" placeholder="Enter age" required>
+            </label>
+            <label class="field-group school-field">
+              School Name
+              <input id="school-name" name="schoolName" type="text" placeholder="Enter school name" required>
+              <small id="school-validation-message" class="validation-message">School search validation will run before access is granted.</small>
+            </label>
+            <label>
+              School Location
+              <select id="school-location" name="schoolLocation" required>
+                <option value="">Select location</option>
+                <option value="Kolkata">Kolkata</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Jamshedpur">Jamshedpur</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Bengaluru">Bengaluru</option>
+              </select>
+            </label>
+            <label>
+              Verification Document
+              <input id="verification-document" name="verificationDocument" type="text" placeholder="Student ID / document reference" required>
+            </label>
+            <button id="submit-button" class="primary-button submit-button" type="submit">Validate School and View Companies</button>
+          </form>
+
+          <div id="manual-school-panel" class="manual-school-panel hidden">
+            <p class="eyebrow">Manual school entry</p>
+            <p class="section-note wide">
+              If the school is not identified automatically, enter the school name and the locality manually so nearby companies can still be searched.
+            </p>
+            <div class="manual-school-grid">
+              <label>
+                Manual School Name
+                <input id="manual-school-name" type="text" placeholder="Type school name manually">
+              </label>
+              <label>
+                Manual School Location
+                <input id="manual-school-location" type="text" placeholder="Village, town, block, district, or city">
+              </label>
+            </div>
+            <button id="manual-school-button" class="primary-button" type="button">Accept Manual School and Search Companies</button>
+          </div>
+
+          <div id="student-summary" class="student-summary hidden"></div>
+
+          <div class="inline-progress-panel">
+            <div class="milestone-header">
+              <strong>Past one month progress</strong>
+            </div>
+            <svg id="progress-graph" viewBox="0 0 360 160" class="progress-graph" aria-label="Past one month student progress graph">
+              <polyline
+                id="progress-line"
+                fill="none"
+                stroke="url(#progressGradient)"
+                stroke-width="4"
+                points="10,130 60,122 110,110 160,94 210,88 260,66 310,48 350,36">
+              </polyline>
+              <defs>
+                <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#5b6cff"></stop>
+                  <stop offset="100%" stop-color="#ff6f91"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="graph-labels">
+              <span>Week 1</span>
+              <span>Week 2</span>
+              <span>Week 3</span>
+              <span>Week 4</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel progress-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Students progress</p>
+            <h2>Student progress dashboard</h2>
+          </div>
+          <div class="milestone-panel">
+            <div class="milestone-header">
+              <strong>Completion milestone</strong>
+              <span id="completion-rate">0%</span>
+            </div>
+            <div class="milestone-track">
+              <div id="completion-fill" class="milestone-fill"></div>
+            </div>
+            <p id="completion-note" class="milestone-note">Current module completion progress rate will appear here.</p>
+          </div>
+          <div class="score-ring">
+            <div>
+              <span id="average-score">0%</span>
+              <p>Average performance</p>
+            </div>
+          </div>
+          <div class="stat-list">
+            <div class="stat-card">
+              <strong id="courses-completed">0</strong>
+              <span>Modules completed</span>
+            </div>
+            <div class="stat-card">
+              <strong id="student-rank">Bronze</strong>
+              <span>Current achievement band</span>
+            </div>
+            <div class="stat-card">
+              <strong id="companies-count">0</strong>
+              <span>Company profiles unlocked</span>
+            </div>
+          </div>
+          <div class="achievement-breakdown">
+            <div class="achievement-card bronze">
+              <strong id="bronze-count">0</strong>
+              <span>Bronze achieved</span>
+              <small>30% marks</small>
+            </div>
+            <div class="achievement-card silver">
+              <strong id="silver-count">0</strong>
+              <span>Silver achieved</span>
+              <small>50% marks</small>
+            </div>
+            <div class="achievement-card gold">
+              <strong id="gold-count">0</strong>
+              <span>Gold achieved</span>
+              <small>70% marks</small>
+            </div>
+            <div class="achievement-card platinum">
+              <strong id="platinum-count">0</strong>
+              <span>Platinum achieved</span>
+              <small>90%+ marks</small>
+            </div>
+          </div>
+          <div class="top-company-panel">
+            <div class="milestone-header">
+              <strong>Top company list</strong>
+              <span>Best performance</span>
+            </div>
+            <div id="top-company-list" class="top-company-list">
+              <div class="top-company-row">
+                <strong>No company data yet</strong>
+                <span>Search a school to load student company performance.</span>
+              </div>
+            </div>
+          </div>
+          <div class="top-company-panel">
+            <div class="milestone-header">
+              <strong>Top skills of the student</strong>
+              <span>Skill highlights</span>
+            </div>
+            <div id="top-skills-list" class="skills-list">
+              <span class="skill-pill">No skills yet</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="panel companies-panel" id="company-panel">
+        <div class="section-heading split-heading">
+          <div>
+            <p class="eyebrow">Registered companies</p>
+            <h2>Nearby companies linked to the student’s school</h2>
+          </div>
+          <p class="section-note">Database collection point: company email, location, role tracks, and Google Drive training links.</p>
+        </div>
+        <div class="companies-toolbar">
+          <div class="toolbar-card">
+            <span>Discovery model</span>
+            <strong>School location based company matching</strong>
+          </div>
+          <div class="toolbar-card">
+            <span>Profile quality</span>
+            <strong>Verified companies with structured training tracks</strong>
+          </div>
+          <div class="toolbar-card">
+            <span>Learning format</span>
+            <strong>Google Drive video and assessment workflow</strong>
+          </div>
+        </div>
+        <div class="company-search-bar">
+          <input id="company-search-input" type="text" placeholder="Search a company manually if it is not listed automatically">
+          <button id="company-search-button" class="primary-button" type="button">Search Company</button>
+        </div>
+        <div id="company-search-message" class="validation-message">Manual company search uses the verified school locality as the search center.</div>
+        <div id="companies-list" class="companies-list"></div>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel company-detail-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Company profile</p>
+            <h2 id="company-name">Choose a company to view its profile</h2>
+          </div>
+          <div id="company-detail" class="company-detail empty-state">
+            Select a nearby company after student login to view company email, sector, available learning tracks, and completed-course status.
+          </div>
+        </section>
+
+        <section class="panel course-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Video learning and test</p>
+            <h2 id="course-title">Open a course to begin</h2>
+          </div>
+          <div id="course-area" class="course-area empty-state">
+            The selected company’s required video course and test will appear here.
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app-demo.js"></script>
+</body>
+</html>
