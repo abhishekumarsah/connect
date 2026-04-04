@@ -1,4 +1,5 @@
 const companiesKey = "bridgepath_live_companies";
+const testResultKey = "bridgepath_demo_test_result";
 const companyRoot = document.getElementById("company-page-root");
 const params = new URLSearchParams(window.location.search);
 const companyId = params.get("id");
@@ -62,8 +63,8 @@ if (!company) {
             </a>
           </article>
         </div>
-        <div id="mcq-test-panel" class="mcq-test-panel hidden">
-          <h3>Mock MCQ test</h3>
+          <div id="mcq-test-panel" class="mcq-test-panel hidden">
+            <h3>Test</h3>
           <form id="mcq-form" class="mcq-list">
             ${company.courses[0].mcqs.map((item, index) => `
               <article class="mcq-card">
@@ -86,26 +87,63 @@ if (!company) {
   const mcqTestPanel = document.getElementById("mcq-test-panel");
   const mcqForm = document.getElementById("mcq-form");
   const mcqResult = document.getElementById("mcq-result");
+  const submitButton = mcqForm.querySelector("button[type='submit']");
+  let hasSubmitted = false;
   takeTestButton.addEventListener("click", () => {
     mcqTestPanel.classList.toggle("hidden");
   });
 
   mcqForm.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (hasSubmitted) {
+      return;
+    }
+
     const formData = new FormData(mcqForm);
     let correct = 0;
     const total = company.courses[0].mcqs.length;
+    const unanswered = [];
+    const correctTopics = [];
 
     company.courses[0].mcqs.forEach((item, index) => {
-      const selected = Number(formData.get(`q${index}`));
+      const rawSelected = formData.get(`q${index}`);
+      if (rawSelected === null) {
+        unanswered.push(index + 1);
+        return;
+      }
+      const selected = Number(rawSelected);
       if (selected === item.answer) {
         correct += 1;
+        correctTopics.push(index);
       }
     });
 
+    if (unanswered.length) {
+      mcqResult.classList.remove("hidden");
+      mcqResult.classList.add("invalid");
+      mcqResult.innerHTML = `
+        <strong>Invalid Response</strong>
+        <span>Select an option for Question ${unanswered.join(", Question ")}.</span>
+      `;
+      return;
+    }
+
     const percentage = Math.round((correct / total) * 100);
     const title = getAchievementTitle(percentage);
+    sessionStorage.setItem(testResultKey, JSON.stringify({
+      percentage,
+      title,
+      companyId: company.id,
+      correctTopics
+    }));
+    mcqForm.querySelectorAll("input[type='radio']").forEach((input) => {
+      input.disabled = true;
+    });
+    hasSubmitted = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitted";
     mcqResult.classList.remove("hidden");
+    mcqResult.classList.remove("invalid");
     mcqResult.innerHTML = `
       <strong>Your score: ${percentage}%</strong>
       <span>You achieved: ${title}</span>

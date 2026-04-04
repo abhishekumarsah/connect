@@ -1384,6 +1384,11 @@ body.simple-editorial .plain-link-button {
   cursor: pointer;
 }
 
+body.simple-editorial .plain-link-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 body.simple-editorial .mcq-test-panel {
   margin-top: 18px;
 }
@@ -1437,6 +1442,16 @@ body.simple-editorial .mcq-result strong {
 body.simple-editorial .mcq-result span {
   color: #5c58d6;
   font-weight: 700;
+}
+
+body.simple-editorial .mcq-result.invalid {
+  background: rgba(209, 78, 102, 0.08);
+  border-color: rgba(209, 78, 102, 0.2);
+}
+
+body.simple-editorial .mcq-result.invalid strong,
+body.simple-editorial .mcq-result.invalid span {
+  color: #d14e66;
 }
 
 body.simple-editorial .back-link.inline,
@@ -1814,26 +1829,27 @@ body.simple-editorial .progress-graph-panel {
 }
 
 body.simple-editorial .inline-progress-panel {
-  margin-top: 18px;
-  padding: 20px 24px;
+  margin-top: 0;
+  margin-bottom: 14px;
+  padding: 14px 16px;
   background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(128, 145, 199, 0.16);
-  border-radius: 30px;
-  box-shadow: 0 20px 60px rgba(77, 91, 132, 0.14);
+  border-radius: 22px;
+  box-shadow: 0 14px 34px rgba(77, 91, 132, 0.1);
 }
 
 body.simple-editorial .progress-graph {
   width: 100%;
   height: auto;
-  max-height: 170px;
-  margin-top: 10px;
-  border-radius: 18px;
+  max-height: 138px;
+  margin-top: 6px;
+  border-radius: 16px;
   background:
     linear-gradient(rgba(91, 108, 255, 0.14) 1.5px, transparent 1.5px),
     linear-gradient(90deg, rgba(91, 108, 255, 0.12) 1.5px, transparent 1.5px);
-  background-size: 100% 30px, 40px 100%;
-  padding: 10px;
+  background-size: 100% 26px, 34px 100%;
+  padding: 8px;
   border: 1px solid rgba(91, 108, 255, 0.12);
 }
 
@@ -1841,9 +1857,9 @@ body.simple-editorial .graph-labels {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 6px;
   color: #6a7491;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
 }
 
 body.simple-editorial .stat-list {
@@ -1997,5 +2013,180 @@ body.simple-editorial .student-summary {
   body.simple-editorial .companies-toolbar,
   body.simple-editorial .manual-school-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1200px) {
+  body.simple-editorial .dashboard-grid,
+  body.simple-editorial .companies-panel,
+  body.simple-editorial .company-article {
+    width: min(100% - 36px, 1120px);
+  }
+
+  body.simple-editorial .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.78fr);
+    gap: 22px;
+  }
+
+  body.simple-editorial .plain-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  body.simple-editorial .dashboard-grid,
+  body.simple-editorial .companies-panel,
+  body.simple-editorial .company-article {
+    width: min(100% - 28px, 100%);
+  }
+
+  body.simple-editorial .login-panel,
+  body.simple-editorial .progress-panel,
+  body.simple-editorial .companies-panel {
+    padding: 24px 22px;
+  }
+
+  body.simple-editorial .progress-panel {
+    margin-top: 0;
+  }
+
+  body.simple-editorial .achievement-breakdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.simple-editorial .plain-gallery img {
+    height: 240px;
+  }
+
+  body.simple-editorial .video-link-card img {
+    height: 300px;
+  }
+}
+
+@media (max-width: 760px) {
+  body.simple-editorial .dashboard-grid,
+  body.simple-editorial .companies-panel,
+  body.simple-editorial .company-article {
+    width: min(100% - 20px, 100%);
+  }
+
+  body.simple-editorial .login-panel,
+  body.simple-editorial .progress-panel,
+  body.simple-editorial .companies-panel {
+    padding: 20px 16px;
+    border-radius: 24px;
+  }
+
+  body.simple-editorial .student-form,
+  body.simple-editorial .manual-school-grid,
+  body.simple-editorial .achievement-breakdown,
+  body.simple-editorial .plain-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  body.simple-editorial .submit-button,
+  body.simple-editorial .company-search-bar .primary-button,
+  body.simple-editorial .plain-link-button {
+    width: 100%;
+  }
+
+  body.simple-editorial .company-search-bar {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  body.simple-editorial .plain-company-row,
+  body.simple-editorial .video-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  body.simple-editorial .plain-link {
+    width: 100%;
+    text-align: center;
+  }
+
+  body.simple-editorial .inline-progress-panel,
+  body.simple-editorial .top-company-panel {
+    padding: 16px 14px;
+  }
+
+  body.simple-editorial .progress-graph {
+    max-height: 128px;
+  }
+
+  body.simple-editorial .graph-labels {
+    font-size: 0.74rem;
+  }
+
+  body.simple-editorial .score-ring {
+    margin: 18px auto 16px;
+  }
+
+  body.simple-editorial .plain-gallery img,
+  body.simple-editorial .video-link-card img {
+    height: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  body.simple-editorial h1 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+    line-height: 1.04;
+  }
+
+  body.simple-editorial h2 {
+    font-size: 1.5rem;
+  }
+
+  body.simple-editorial .eyebrow {
+    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+  }
+
+  body.simple-editorial .student-form {
+    gap: 14px;
+  }
+
+  body.simple-editorial input,
+  body.simple-editorial select {
+    padding: 13px 14px;
+  }
+
+  body.simple-editorial .achievement-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  body.simple-editorial .achievement-card strong {
+    font-size: 1.7rem;
+  }
+
+  body.simple-editorial .skill-pill {
+    width: 100%;
+    justify-content: center;
+  }
+
+  body.simple-editorial .milestone-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  body.simple-editorial .hours-list {
+    gap: 4px;
+  }
+
+  body.simple-editorial .mcq-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  body.simple-editorial .mcq-options label {
+    font-size: 0.96rem;
+  }
+
+  body.simple-editorial .video-link-card span {
+    padding: 14px 16px;
   }
 }

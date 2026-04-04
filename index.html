@@ -9,19 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+  <body>
   <div class="page-shell">
-    <header class="top-strip">
-      <div class="brand">
-        <span class="brand-mark">SCC</span>
-        <div>
-          <p>Student &amp; Company Connect</p>
-          <span>Professional bridge between schools, students, and local industry</span>
-        </div>
-      </div>
-      <a class="ghost-link" href="#login-panel">Student verification</a>
-    </header>
-
     <main class="main-stack">
       <section class="dashboard-grid">
         <section class="panel login-panel" id="login-panel">
@@ -81,7 +70,13 @@
           </div>
 
           <div id="student-summary" class="student-summary hidden"></div>
+        </section>
 
+        <aside class="panel progress-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Students progress</p>
+            <h2>Students dashboard</h2>
+          </div>
           <div class="inline-progress-panel">
             <div class="milestone-header">
               <strong>Past one month progress</strong>
@@ -108,41 +103,10 @@
               <span>Week 4</span>
             </div>
           </div>
-        </section>
-
-        <aside class="panel progress-panel">
-          <div class="section-heading">
-            <p class="eyebrow">Students progress</p>
-            <h2>Student progress dashboard</h2>
-          </div>
-          <div class="milestone-panel">
-            <div class="milestone-header">
-              <strong>Completion milestone</strong>
-              <span id="completion-rate">0%</span>
-            </div>
-            <div class="milestone-track">
-              <div id="completion-fill" class="milestone-fill"></div>
-            </div>
-            <p id="completion-note" class="milestone-note">Current module completion progress rate will appear here.</p>
-          </div>
           <div class="score-ring">
             <div>
               <span id="average-score">0%</span>
               <p>Average performance</p>
-            </div>
-          </div>
-          <div class="stat-list">
-            <div class="stat-card">
-              <strong id="courses-completed">0</strong>
-              <span>Modules completed</span>
-            </div>
-            <div class="stat-card">
-              <strong id="student-rank">Bronze</strong>
-              <span>Current achievement band</span>
-            </div>
-            <div class="stat-card">
-              <strong id="companies-count">0</strong>
-              <span>Company profiles unlocked</span>
             </div>
           </div>
           <div class="achievement-breakdown">
@@ -165,18 +129,6 @@
               <strong id="platinum-count">0</strong>
               <span>Platinum achieved</span>
               <small>90%+ marks</small>
-            </div>
-          </div>
-          <div class="top-company-panel">
-            <div class="milestone-header">
-              <strong>Top company list</strong>
-              <span>Best performance</span>
-            </div>
-            <div id="top-company-list" class="top-company-list">
-              <div class="top-company-row">
-                <strong>No company data yet</strong>
-                <span>Search a school to load student company performance.</span>
-              </div>
             </div>
           </div>
           <div class="top-company-panel">

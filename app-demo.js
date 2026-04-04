@@ -1,5 +1,6 @@
 const companiesKey = "bridgepath_live_companies";
 const schoolKey = "bridgepath_live_school";
+const testResultKey = "bridgepath_demo_test_result";
 
 const demoCompany = {
   id: "nastroj-india-pvt-ltd",
@@ -26,9 +27,9 @@ const demoCompany = {
     "Sunday: Closed"
   ],
   gallery: [
-    "https://picsum.photos/seed/nastroj-industrial-1/1200/800",
-    "https://picsum.photos/seed/nastroj-industrial-2/1200/800",
-    "https://picsum.photos/seed/nastroj-industrial-3/1200/800"
+    "file:///C:/Users/loq/OneDrive/Desktop/WhatsApp%20Image%202026-04-03%20at%2010.18.15.jpeg",
+    "file:///C:/Users/loq/OneDrive/Desktop/WhatsApp%20Image%202026-04-03%20at%2010.18.16%20(1).jpeg",
+    "file:///C:/Users/loq/OneDrive/Desktop/WhatsApp%20Image%202026-04-03%20at%2010.18.16%20(2).jpeg"
   ],
   courses: [
     {
@@ -41,53 +42,39 @@ const demoCompany = {
       question: "Understand the company work process and business context of Nastroj India Pvt. Ltd.",
       mcqs: [
         {
-          question: "What type of business is Nastroj India Pvt. Ltd associated with?",
-          options: ["Metal Component Dealers", "Hospital Services", "School Supplies", "Textile Retail"],
+          question: "Why is a laser cutter used in the factory when a drill can also be / is being used? -> जब ड्रिल मशीन का भी इस्तेमाल हो सकता है, तो फैक्ट्री में लेज़र कटर का उपयोग क्यों किया जाता है?",
+          options: [
+            "To Enhance Precision in Cutting (कटाई की सटीकता बढ़ाने के लिए)",
+            "To Slow Workflow (काम की गति को धीमा करने के लिए)",
+            "To Waste Electricity (बिजली बर्बाद करने के लिए)"
+          ],
           answer: 0
         },
         {
-          question: "Where is the company located?",
-          options: ["Bistupur, Jamshedpur", "Krishnapur, Adityapur Industrial Area, Jamshedpur", "Ranchi Main Road", "Delhi NCR"],
+          question: "Why are proper ventilation and good lighting important in a factory? -> फैक्ट्री में अच्छी हवा के आवागमन (वेंटिलेशन) और अच्छी रोशनी क्यों ज़रूरी होती है?",
+          options: [
+            "Just for decoration (सिर्फ सजावट के लिए)",
+            "To increases visibility and enhance productivity (दिखाई बेहतर करने और काम के उत्पादन/कार्य क्षमता को बढ़ाने के लिए)",
+            "To look Good (सुंदर दिखने के लिए)"
+          ],
           answer: 1
         },
         {
-          question: "What is the main purpose of the company video?",
-          options: ["To show company work", "To teach cooking", "To advertise tourism", "To explain a school exam"],
+          question: "What is the general workflow followed in this factory? -> इस फैक्ट्री में काम की सामान्य प्रक्रिया क्या है?",
+          options: [
+            "Raw Materials -> Processing -> Finished Goods (कच्चा माल -> निर्माण प्रक्रिया -> तैयार माल)",
+            "Finished Goods -> Raw Materials -> Processing (तैयार माल -> कच्चा माल -> निर्माण प्रक्रिया)",
+            "Processing -> Finished Goods -> Raw Materials (निर्माण प्रक्रिया -> तैयार माल -> कच्चा माल)"
+          ],
           answer: 0
         },
         {
-          question: "The company is described as a one-stop destination for which customers?",
-          options: ["Only international clients", "Only school students", "Local and other parts of Jamshedpur", "Only online buyers"],
-          answer: 2
-        },
-        {
-          question: "Which industry-related quality is highlighted in the company overview?",
-          options: ["Customer satisfaction", "Space research", "Film production", "Banking audit"],
-          answer: 0
-        },
-        {
-          question: "What category is the company known for in the provided details?",
-          options: ["Metal Component Dealers", "Medical Equipment", "Agriculture Training", "Food Delivery"],
-          answer: 0
-        },
-        {
-          question: "What does the company aim to expand in the future?",
-          options: ["Its line of products and services", "Its school campus", "Its cinema halls", "Its hospital beds"],
-          answer: 0
-        },
-        {
-          question: "Which day is marked closed in the company hours?",
-          options: ["Friday", "Saturday", "Sunday", "Monday"],
-          answer: 2
-        },
-        {
-          question: "What time does the business operate on weekdays?",
-          options: ["9:00 AM - 5:00 PM", "7:00 AM - 2:00 PM", "10:00 AM - 8:00 PM", "24 hours"],
-          answer: 0
-        },
-        {
-          question: "What should a student mainly learn from this company profile?",
-          options: ["Business location, work type, and operations", "Movie ticket booking", "Railway timetable", "Weather report"],
+          question: "What is the purpose of these finished metal components produced in this factory? -> इस फैक्ट्री में बने इन तैयार धातु (मेटल) के हिस्सों का उपयोग किस उद्देश्य के लिए किया जाता है?",
+          options: [
+            "To make automobile engine (ऑटोमोबाइल इंजन बनाने के लिए)",
+            "Only for home decoration (सिर्फ घर की सजावट के लिए)",
+            "To discard as factory waste (फैक्ट्री के कचरे के रूप में फेंकने के लिए)"
+          ],
           answer: 0
         }
       ]
@@ -105,14 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const submitButton = document.getElementById("submit-button");
   const studentSummary = document.getElementById("student-summary");
   const companiesList = document.getElementById("companies-list");
-  const companiesCount = document.getElementById("companies-count");
-  const studentRank = document.getElementById("student-rank");
-  const coursesCompleted = document.getElementById("courses-completed");
   const averageScore = document.getElementById("average-score");
-  const completionRate = document.getElementById("completion-rate");
-  const completionFill = document.getElementById("completion-fill");
-  const completionNote = document.getElementById("completion-note");
-  const topCompanyList = document.getElementById("top-company-list");
   const topSkillsList = document.getElementById("top-skills-list");
   const bronzeCount = document.getElementById("bronze-count");
   const silverCount = document.getElementById("silver-count");
@@ -129,9 +109,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const splitTitle = document.querySelector(".section-heading.split-heading h2");
   const splitNote = document.querySelector(".section-heading.split-heading .section-note");
   const toolbar = document.querySelector(".companies-toolbar");
+  const dashboardElements = {
+    averageScore,
+    topSkillsList,
+    bronzeCount,
+    silverCount,
+    goldCount,
+    platinumCount
+  };
 
   if (splitTitle) {
-    splitTitle.textContent = "Company connected to the verified school";
+    splitTitle.textContent = "Company connected to or near the verified school";
   }
   if (splitNote) {
     splitNote.remove();
@@ -142,25 +130,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   companySearchInput.parentElement.classList.add("hidden");
   companySearchMessage.classList.add("hidden");
-  averageScore.textContent = "100%";
-  coursesCompleted.textContent = "1";
-  studentRank.textContent = "Gold";
   progressLine.setAttribute("points", "10,130 60,124 110,116 160,102 210,94 260,82 310,70 350,62");
-  completionRate.textContent = "0%";
-  completionFill.style.width = "0%";
-  completionNote.textContent = "Search a school to begin module progress tracking.";
-  topCompanyList.innerHTML = `
-    <div class="top-company-row">
-      <strong>No company data yet</strong>
-      <span>Search a school to load student company performance.</span>
-    </div>
-  `;
-  topSkillsList.innerHTML = `<span class="skill-pill">No skills yet</span>`;
-  bronzeCount.textContent = "0";
-  silverCount.textContent = "0";
-  goldCount.textContent = "1";
-  platinumCount.textContent = "0";
+  applyDashboardResult(loadStoredTestResult(), dashboardElements);
   renderCompanyList([], companiesList);
+
+  window.addEventListener("pageshow", () => {
+    applyDashboardResult(loadStoredTestResult(), dashboardElements);
+  });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -182,6 +158,7 @@ document.addEventListener("DOMContentLoaded", () => {
     manualSchoolPanel.classList.add("hidden");
 
     const companyList = [demoCompany];
+    sessionStorage.removeItem(testResultKey);
     sessionStorage.setItem(companiesKey, JSON.stringify(companyList));
     sessionStorage.setItem(schoolKey, JSON.stringify({
       studentName: document.getElementById("student-name").value.trim(),
@@ -197,23 +174,8 @@ document.addEventListener("DOMContentLoaded", () => {
       <strong>${escapeHtml(schoolName)}</strong> in <strong>${escapeHtml(schoolLocation)}</strong>.
     `;
 
-    companiesCount.textContent = "1";
     progressLine.setAttribute("points", "10,128 60,118 110,102 160,88 210,72 260,58 310,44 350,30");
-    completionRate.textContent = "100%";
-    completionFill.style.width = "100%";
-    completionNote.textContent = "1 of 1 current modules completed for the demo company profile.";
-    topCompanyList.innerHTML = `
-      <div class="top-company-row">
-        <strong>Nastroj India Pvt. Ltd</strong>
-        <span>Top company for this student with 1 module completed and strong performance.</span>
-      </div>
-    `;
-    topSkillsList.innerHTML = `
-      <span class="skill-pill">Manufacturing awareness</span>
-      <span class="skill-pill">Industrial operations</span>
-      <span class="skill-pill">Workplace discipline</span>
-      <span class="skill-pill">Process understanding</span>
-    `;
+    applyDashboardResult(null, dashboardElements);
     renderCompanyList(companyList, companiesList);
     submitButton.disabled = false;
     document.getElementById("company-panel").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -239,7 +201,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function renderCompanyList(companies, container) {
   if (!companies.length) {
-    container.innerHTML = `<div class="plain-empty">Search a school to load the demo company profile.</div>`;
+    container.innerHTML = "";
     return;
   }
 
@@ -253,6 +215,70 @@ function renderCompanyList(companies, container) {
       <a class="plain-link" href="company.html?id=${encodeURIComponent(company.id)}">Read company profile</a>
     </article>
   `).join("");
+}
+
+function loadStoredTestResult() {
+  const result = safelyParse(sessionStorage.getItem(testResultKey));
+  if (!result || typeof result !== "object") {
+    return null;
+  }
+  return result;
+}
+
+function applyDashboardResult(result, elements) {
+  const {
+    averageScore,
+    topSkillsList,
+    bronzeCount,
+    silverCount,
+    goldCount,
+    platinumCount
+  } = elements;
+
+  averageScore.textContent = result ? `${result.percentage}%` : "0%";
+  bronzeCount.textContent = result?.title === "Bronze" ? "1" : "0";
+  silverCount.textContent = result?.title === "Silver" ? "1" : "0";
+  goldCount.textContent = result?.title === "Gold" ? "1" : "0";
+  platinumCount.textContent = result?.title === "Platinum" ? "1" : "0";
+
+  if (!result) {
+    topSkillsList.innerHTML = `<span class="skill-pill">No skills yet</span>`;
+    return;
+  }
+
+  topSkillsList.innerHTML = getSkillsForResult(result)
+    .map((skill) => `<span class="skill-pill">${escapeHtml(skill)}</span>`)
+    .join("");
+}
+
+function getSkillsForResult(result) {
+  const topicSkills = {
+    0: "Laser cutting use",
+    1: "Ventilation and lighting",
+    2: "Factory workflow"
+  };
+
+  const rankSkills = {
+    Bronze: ["Basic company understanding"],
+    Silver: ["Good factory understanding"],
+    Gold: ["Strong company work understanding"],
+    Platinum: ["Excellent industrial understanding"]
+  };
+
+  const derivedSkills = (result.correctTopics || [])
+    .map((topic) => topicSkills[topic])
+    .filter(Boolean);
+
+  const finalSkills = [...new Set([...(rankSkills[result.title] || []), ...derivedSkills])];
+  return finalSkills.length ? finalSkills : ["No skills yet"];
+}
+
+function safelyParse(value) {
+  try {
+    return JSON.parse(value);
+  } catch (error) {
+    return null;
+  }
 }
 
 function escapeHtml(value) {
