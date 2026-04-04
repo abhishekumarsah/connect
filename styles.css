@@ -2190,3 +2190,220 @@ body.simple-editorial .student-summary {
     padding: 14px 16px;
   }
 }
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+body.simple-editorial {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body.simple-editorial .panel,
+body.simple-editorial .companies-panel,
+body.simple-editorial .company-article,
+body.simple-editorial .plain-company-row,
+body.simple-editorial .mcq-card,
+body.simple-editorial .top-company-panel,
+body.simple-editorial .inline-progress-panel {
+  min-width: 0;
+}
+
+body.simple-editorial .student-form > *,
+body.simple-editorial .manual-school-grid > *,
+body.simple-editorial .achievement-breakdown > * {
+  min-width: 0;
+}
+
+body.simple-editorial .plain-company-row h3,
+body.simple-editorial .section-heading h2,
+body.simple-editorial .company-article h1,
+body.simple-editorial .mcq-card p,
+body.simple-editorial .mcq-options label span,
+body.simple-editorial .video-link-card span,
+body.simple-editorial .meta-line,
+body.simple-editorial .lede,
+body.simple-editorial .skill-pill {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+body.simple-editorial input,
+body.simple-editorial select,
+body.simple-editorial button {
+  min-height: 48px;
+}
+
+body.simple-editorial .mcq-options label {
+  line-height: 1.45;
+}
+
+body.simple-editorial .mcq-options input[type="radio"] {
+  flex: 0 0 auto;
+  margin-top: 0.28rem;
+}
+
+body.simple-editorial .achievement-card {
+  min-height: 160px;
+}
+
+@media (max-width: 980px) {
+  body.simple-editorial {
+    background-attachment: scroll;
+  }
+
+  body.simple-editorial .split-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  body.simple-editorial .section-heading h2,
+  body.simple-editorial h2 {
+    line-height: 1.12;
+  }
+
+  body.simple-editorial .company-search-bar,
+  body.simple-editorial .video-section-head {
+    align-items: stretch;
+  }
+
+  body.simple-editorial .graph-labels {
+    column-gap: 6px;
+  }
+
+  body.simple-editorial .top-company-panel,
+  body.simple-editorial .inline-progress-panel,
+  body.simple-editorial .achievement-card {
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 760px) {
+  body.simple-editorial .main-stack {
+    gap: 18px;
+  }
+
+  body.simple-editorial .section-heading {
+    gap: 6px;
+  }
+
+  body.simple-editorial .section-heading h2 {
+    margin-top: 4px;
+  }
+
+  body.simple-editorial .student-summary {
+    padding: 14px 15px;
+    line-height: 1.5;
+  }
+
+  body.simple-editorial .progress-panel,
+  body.simple-editorial .companies-panel {
+    margin-top: 0;
+  }
+
+  body.simple-editorial .achievement-card {
+    min-height: 0;
+  }
+
+  body.simple-editorial .achievement-card strong {
+    line-height: 1;
+  }
+
+  body.simple-editorial .plain-company-row {
+    gap: 10px;
+    padding: 16px 0;
+    align-items: stretch;
+  }
+
+  body.simple-editorial .plain-link {
+    display: flex;
+    justify-content: center;
+  }
+
+  body.simple-editorial .graph-labels span {
+    text-align: center;
+  }
+
+  body.simple-editorial .video-link-card,
+  body.simple-editorial .mcq-card,
+  body.simple-editorial .top-company-panel,
+  body.simple-editorial .inline-progress-panel {
+    border-radius: 18px;
+  }
+
+  body.simple-editorial .mcq-result {
+    padding: 14px 15px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  body.simple-editorial .dashboard-grid,
+  body.simple-editorial .companies-panel,
+  body.simple-editorial .company-article {
+    width: min(100% - 16px, 100%);
+  }
+
+  body.simple-editorial .login-panel,
+  body.simple-editorial .progress-panel,
+  body.simple-editorial .companies-panel {
+    padding: 16px 12px;
+    border-radius: 20px;
+  }
+
+  body.simple-editorial .inline-progress-panel,
+  body.simple-editorial .top-company-panel,
+  body.simple-editorial .company-search-bar {
+    padding: 12px;
+  }
+
+  body.simple-editorial .achievement-breakdown {
+    gap: 10px;
+  }
+
+  body.simple-editorial .achievement-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  body.simple-editorial .achievement-card strong {
+    font-size: 1.55rem;
+  }
+
+  body.simple-editorial .achievement-card span {
+    font-size: 0.95rem;
+  }
+
+  body.simple-editorial .achievement-card small {
+    font-size: 0.78rem;
+  }
+
+  body.simple-editorial .progress-graph {
+    max-height: 116px;
+    padding: 6px;
+  }
+
+  body.simple-editorial .graph-labels {
+    font-size: 0.7rem;
+  }
+
+  body.simple-editorial .company-search-bar {
+    gap: 10px;
+  }
+
+  body.simple-editorial .video-link-card span,
+  body.simple-editorial .mcq-options label,
+  body.simple-editorial .validation-message,
+  body.simple-editorial .section-note {
+    font-size: 0.92rem;
+  }
+}
