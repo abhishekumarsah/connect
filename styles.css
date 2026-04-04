@@ -2065,7 +2065,7 @@ body.simple-editorial .student-summary {
 
 @media (max-width: 760px) {
   body.simple-editorial .dashboard-grid {
-    display: flex;
+    display: block !important;
     flex-direction: column;
     gap: 18px;
   }
@@ -2078,14 +2078,19 @@ body.simple-editorial .student-summary {
 
   body.simple-editorial .login-panel {
     order: 1;
+    margin-bottom: 16px;
   }
 
   body.simple-editorial .progress-panel {
     order: 2;
+    margin-top: 0;
+    margin-bottom: 16px;
+    overflow: visible;
   }
 
   body.simple-editorial .companies-panel {
     order: 3;
+    margin-top: 0;
   }
 
   body.simple-editorial .dashboard-grid,
@@ -2106,6 +2111,14 @@ body.simple-editorial .student-summary {
   body.simple-editorial .achievement-breakdown,
   body.simple-editorial .plain-gallery {
     grid-template-columns: 1fr;
+  }
+
+  body.simple-editorial .student-form {
+    margin-bottom: 0;
+  }
+
+  body.simple-editorial .submit-button {
+    margin-bottom: 0;
   }
 
   body.simple-editorial .submit-button,
@@ -2372,7 +2385,7 @@ body.simple-editorial .achievement-card {
 
 @media (max-width: 480px) {
   body.simple-editorial .dashboard-grid {
-    display: flex;
+    display: block !important;
     flex-direction: column;
     gap: 16px;
   }
@@ -2388,6 +2401,15 @@ body.simple-editorial .achievement-card {
   body.simple-editorial .companies-panel {
     padding: 16px 12px;
     border-radius: 20px;
+  }
+
+  body.simple-editorial .login-panel {
+    margin-bottom: 14px;
+  }
+
+  body.simple-editorial .progress-panel {
+    margin-bottom: 14px;
+    overflow: visible;
   }
 
   body.simple-editorial .inline-progress-panel,

@@ -1,5 +1,10 @@
 const companiesKey = "bridgepath_live_companies";
 const testResultKey = "bridgepath_demo_test_result";
+const fallbackGallery = [
+  new URL("assets/nastroj-1.jpeg", window.location.href).href,
+  new URL("assets/nastroj-2.jpeg", window.location.href).href,
+  new URL("assets/nastroj-3.jpeg", window.location.href).href
+];
 const companyRoot = document.getElementById("company-page-root");
 const params = new URLSearchParams(window.location.search);
 const companyId = params.get("id");
@@ -11,6 +16,13 @@ document.body.classList.add("simple-editorial");
 if (!company) {
   companyRoot.innerHTML = `<div class="plain-empty">Company profile not found. Return to the homepage and search again.</div>`;
 } else {
+  const normalizedGallery = (company.gallery || []).map((image, index) => {
+    if (!image || image.startsWith("file:")) {
+      return fallbackGallery[index] || fallbackGallery[0];
+    }
+    return image;
+  });
+
   companyRoot.innerHTML = `
     <article class="company-article">
       <header class="company-article-header">
@@ -44,7 +56,7 @@ if (!company) {
       <section class="article-section">
         <h2>Company images</h2>
         <div class="plain-gallery">
-          ${company.gallery.map((image, index) => `<img src="${image}" alt="${escapeHtml(company.name)} image ${index + 1}">`).join("")}
+          ${normalizedGallery.map((image, index) => `<img src="${image}" alt="${escapeHtml(company.name)} image ${index + 1}">`).join("")}
         </div>
       </section>
 

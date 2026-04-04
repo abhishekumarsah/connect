@@ -1,6 +1,15 @@
 const companiesKey = "bridgepath_live_companies";
 const schoolKey = "bridgepath_live_school";
 const testResultKey = "bridgepath_demo_test_result";
+const companyGalleryAssets = [
+  "assets/nastroj-1.jpeg",
+  "assets/nastroj-2.jpeg",
+  "assets/nastroj-3.jpeg"
+];
+
+function buildAssetUrl(path) {
+  return new URL(path, window.location.href).href;
+}
 
 const demoCompany = {
   id: "nastroj-india-pvt-ltd",
@@ -26,11 +35,7 @@ const demoCompany = {
     "Saturday: 9:00 AM - 5:00 PM",
     "Sunday: Closed"
   ],
-  gallery: [
-    "assets/nastroj-1.jpeg",
-    "assets/nastroj-2.jpeg",
-    "assets/nastroj-3.jpeg"
-  ],
+  gallery: companyGalleryAssets.map(buildAssetUrl),
   courses: [
     {
       id: "nastroj-youtube-video",
