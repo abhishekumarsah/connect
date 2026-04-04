@@ -2066,31 +2066,6 @@ body.simple-editorial .student-summary {
 @media (max-width: 760px) {
   body.simple-editorial .dashboard-grid {
     display: block !important;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  body.simple-editorial .login-panel,
-  body.simple-editorial .progress-panel,
-  body.simple-editorial .companies-panel {
-    width: 100%;
-  }
-
-  body.simple-editorial .login-panel {
-    order: 1;
-    margin-bottom: 16px;
-  }
-
-  body.simple-editorial .progress-panel {
-    order: 2;
-    margin-top: 0;
-    margin-bottom: 16px;
-    overflow: visible;
-  }
-
-  body.simple-editorial .companies-panel {
-    order: 3;
-    margin-top: 0;
   }
 
   body.simple-editorial .dashboard-grid,
@@ -2102,8 +2077,25 @@ body.simple-editorial .student-summary {
   body.simple-editorial .login-panel,
   body.simple-editorial .progress-panel,
   body.simple-editorial .companies-panel {
+    display: block;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
     padding: 20px 16px;
     border-radius: 24px;
+  }
+
+  body.simple-editorial .login-panel {
+    margin: 0 0 16px;
+  }
+
+  body.simple-editorial .progress-panel {
+    margin: 0 0 16px;
+  }
+
+  body.simple-editorial .companies-panel {
+    margin: 0;
   }
 
   body.simple-editorial .student-form,
@@ -2114,10 +2106,11 @@ body.simple-editorial .student-summary {
   }
 
   body.simple-editorial .student-form {
-    margin-bottom: 0;
+    margin-bottom: 12px;
   }
 
-  body.simple-editorial .submit-button {
+  body.simple-editorial .submit-button,
+  body.simple-editorial #manual-school-button {
     margin-bottom: 0;
   }
 
@@ -2146,6 +2139,11 @@ body.simple-editorial .student-summary {
   body.simple-editorial .inline-progress-panel,
   body.simple-editorial .top-company-panel {
     padding: 16px 14px;
+  }
+
+  body.simple-editorial .achievement-breakdown {
+    gap: 12px;
+    margin-top: 14px;
   }
 
   body.simple-editorial .progress-graph {
@@ -2381,13 +2379,16 @@ body.simple-editorial .achievement-card {
     padding: 14px 15px;
     border-radius: 16px;
   }
+
+  body.simple-editorial .company-search-bar input {
+    width: 100%;
+    min-width: 0;
+  }
 }
 
 @media (max-width: 480px) {
   body.simple-editorial .dashboard-grid {
     display: block !important;
-    flex-direction: column;
-    gap: 16px;
   }
 
   body.simple-editorial .dashboard-grid,
@@ -2401,6 +2402,9 @@ body.simple-editorial .achievement-card {
   body.simple-editorial .companies-panel {
     padding: 16px 12px;
     border-radius: 20px;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
   }
 
   body.simple-editorial .login-panel {
@@ -2450,6 +2454,11 @@ body.simple-editorial .achievement-card {
 
   body.simple-editorial .company-search-bar {
     gap: 10px;
+  }
+
+  body.simple-editorial .company-search-bar input {
+    font-size: 0.95rem;
+    padding: 12px 13px;
   }
 
   body.simple-editorial .video-link-card span,
