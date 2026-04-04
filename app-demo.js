@@ -240,13 +240,16 @@ function applyDashboardResult(result, elements) {
     platinumCount
   } = elements;
 
-  averageScore.textContent = result ? `${result.percentage}%` : "0%";
-  bronzeCount.textContent = result?.title === "Bronze" ? "1" : "0";
-  silverCount.textContent = result?.title === "Silver" ? "1" : "0";
-  goldCount.textContent = result?.title === "Gold" ? "1" : "0";
-  platinumCount.textContent = result?.title === "Platinum" ? "1" : "0";
+  const score = Number(result?.percentage ?? 0);
+  const hasValidScore = Number.isFinite(score) && score > 0;
 
-  if (!result || result.percentage <= 0) {
+  averageScore.textContent = hasValidScore ? `${score}%` : "0%";
+  bronzeCount.textContent = hasValidScore && result?.title === "Bronze" ? "1" : "0";
+  silverCount.textContent = hasValidScore && result?.title === "Silver" ? "1" : "0";
+  goldCount.textContent = hasValidScore && result?.title === "Gold" ? "1" : "0";
+  platinumCount.textContent = hasValidScore && result?.title === "Platinum" ? "1" : "0";
+
+  if (!hasValidScore) {
     topSkillsList.innerHTML = `<span class="skill-pill">No skills yet</span>`;
     return;
   }
