@@ -246,7 +246,7 @@ function applyDashboardResult(result, elements) {
   goldCount.textContent = result?.title === "Gold" ? "1" : "0";
   platinumCount.textContent = result?.title === "Platinum" ? "1" : "0";
 
-  if (!result) {
+  if (!result || result.percentage <= 0) {
     topSkillsList.innerHTML = `<span class="skill-pill">No skills yet</span>`;
     return;
   }
