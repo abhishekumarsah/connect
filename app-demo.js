@@ -27,9 +27,9 @@ const demoCompany = {
     "Sunday: Closed"
   ],
   gallery: [
-    "file:///C:/Users/loq/OneDrive/Desktop/WhatsApp%20Image%202026-04-03%20at%2010.18.15.jpeg",
-    "file:///C:/Users/loq/OneDrive/Desktop/WhatsApp%20Image%202026-04-03%20at%2010.18.16%20(1).jpeg",
-    "file:///C:/Users/loq/OneDrive/Desktop/WhatsApp%20Image%202026-04-03%20at%2010.18.16%20(2).jpeg"
+    "assets/nastroj-1.jpeg",
+    "assets/nastroj-2.jpeg",
+    "assets/nastroj-3.jpeg"
   ],
   courses: [
     {

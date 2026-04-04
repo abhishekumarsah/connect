@@ -2064,6 +2064,30 @@ body.simple-editorial .student-summary {
 }
 
 @media (max-width: 760px) {
+  body.simple-editorial .dashboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  body.simple-editorial .login-panel,
+  body.simple-editorial .progress-panel,
+  body.simple-editorial .companies-panel {
+    width: 100%;
+  }
+
+  body.simple-editorial .login-panel {
+    order: 1;
+  }
+
+  body.simple-editorial .progress-panel {
+    order: 2;
+  }
+
+  body.simple-editorial .companies-panel {
+    order: 3;
+  }
+
   body.simple-editorial .dashboard-grid,
   body.simple-editorial .companies-panel,
   body.simple-editorial .company-article {
@@ -2347,6 +2371,12 @@ body.simple-editorial .achievement-card {
 }
 
 @media (max-width: 480px) {
+  body.simple-editorial .dashboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
   body.simple-editorial .dashboard-grid,
   body.simple-editorial .companies-panel,
   body.simple-editorial .company-article {
