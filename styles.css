@@ -1416,10 +1416,12 @@ body.simple-editorial .mcq-options {
   display: grid;
   gap: 8px;
   margin-top: 10px;
+  justify-items: stretch;
 }
 
 body.simple-editorial .mcq-options label {
-  display: flex;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
   gap: 10px;
   align-items: flex-start;
   color: #5c667d;
@@ -1441,6 +1443,7 @@ body.simple-editorial .mcq-options label input[type="radio"] {
   box-shadow: none;
   flex: 0 0 16px;
   vertical-align: top;
+  justify-self: start;
 }
 
 body.simple-editorial .mcq-options label input[type="radio"]:focus-visible {
@@ -2312,8 +2315,9 @@ body.simple-editorial .mcq-options label {
 
 body.simple-editorial .mcq-options label span {
   display: block;
-  flex: 1 1 auto;
+  width: 100%;
   text-align: left;
+  justify-self: start;
 }
 
 body.simple-editorial .mcq-options input[type="radio"] {
