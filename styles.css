@@ -1420,8 +1420,8 @@ body.simple-editorial .mcq-options {
 
 body.simple-editorial .mcq-options label {
   display: flex;
-  gap: 8px;
-  align-items: flex-start;
+  gap: 6px;
+  align-items: center;
   color: #5c667d;
   cursor: pointer;
 }
@@ -1430,13 +1430,13 @@ body.simple-editorial .mcq-options label input[type="radio"] {
   appearance: none;
   -webkit-appearance: none;
   -webkit-tap-highlight-color: transparent;
-  width: 13px;
-  height: 13px;
-  min-width: 13px;
-  min-height: 13px;
-  margin: 3px 0 0;
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  min-height: 8px;
+  margin: 0;
   border-radius: 50%;
-  border: 1px solid rgba(80, 150, 210, 0.82);
+  border: 1px solid rgba(80, 150, 210, 0.78);
   background: #ffffff;
   display: inline-grid;
   place-content: center;
@@ -1447,8 +1447,8 @@ body.simple-editorial .mcq-options label input[type="radio"] {
 
 body.simple-editorial .mcq-options label input[type="radio"]::before {
   content: "";
-  width: 5px;
-  height: 5px;
+  width: 3px;
+  height: 3px;
   border-radius: 50%;
   transform: scale(0);
   transition: transform 140ms ease;
@@ -1466,7 +1466,7 @@ body.simple-editorial .mcq-options label input[type="radio"]:checked::before {
 
 body.simple-editorial .mcq-options label input[type="radio"]:focus-visible {
   outline: none !important;
-  box-shadow: 0 0 0 1px rgba(78, 152, 218, 0.18);
+  box-shadow: 0 0 0 1px rgba(78, 152, 218, 0.14);
 }
 
 body.simple-editorial .mcq-options label input[type="radio"]:focus,
