@@ -1424,6 +1424,9 @@ body.simple-editorial .mcq-options label {
   align-items: flex-start;
   color: #5c667d;
   cursor: pointer;
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
 }
 
 body.simple-editorial .mcq-options label input[type="radio"] {
@@ -1436,6 +1439,8 @@ body.simple-editorial .mcq-options label input[type="radio"] {
   margin: 2px 0 0;
   outline: none;
   box-shadow: none;
+  flex: 0 0 16px;
+  vertical-align: top;
 }
 
 body.simple-editorial .mcq-options label input[type="radio"]:focus-visible {
@@ -2305,9 +2310,15 @@ body.simple-editorial .mcq-options label {
   line-height: 1.45;
 }
 
+body.simple-editorial .mcq-options label span {
+  display: block;
+  flex: 1 1 auto;
+  text-align: left;
+}
+
 body.simple-editorial .mcq-options input[type="radio"] {
   flex: 0 0 auto;
-  margin-top: 0.28rem;
+  margin-top: 2px;
 }
 
 body.simple-editorial .achievement-card {
